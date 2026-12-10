@@ -1,0 +1,40 @@
+{
+  "fund_name": "Nesisuksi Negyvensi Capital (NNC)",
+  "last_updated_utc": "2026-12-10T21:11:09Z",
+  "latest_market_date": "2026-12-10",
+  "inception_date": "2026-12-10",
+  "initial_capital": 100000.0,
+  "current_nav": 99950.0,
+  "sp500_nav": 100000.0,
+  "regime": {
+    "regime": "neutral_transitional",
+    "vix_level": 25.97,
+    "bench_vol_21d": 0.2768,
+    "bench_dist_sma200": -0.04,
+    "credit_spread_21d": -0.0142,
+    "yield_curve_10y_3m": 0.689
+  },
+  "model": {
+    "name": "HGBR_Quantile_Ridge_Ensemble",
+    "train_samples": 269127,
+    "global_feature_importance": []
+  },
+  "metrics": {
+    "total_fund_return": 0.0,
+    "sp500_total_return": 0.0,
+    "excess_return": 0.0,
+    "rolling_30d_excess_return": null,
+    "rolling_90d_excess_return": null,
+    "rolling_12m_excess_return": null,
+    "annualized_alpha": 0.0,
+    "beta": 1.0,
+    "tracking_error": 0.0,
+    "information_ratio": 0.0,
+    "sharpe_ratio": 0.0,
+    "sortino_ratio": 0.0,
+    "max_drawdown": 0.0,
+    "sp500_max_drawdown": 0.0,
+    "cagr_fund": 0.0,
+    "cagr_sp500": 0.0
+  }
+}

@@ -1,0 +1,49 @@
+name: NNC Hourly Paper Fund Update
+
+on:
+  schedule:
+    # Runs once every hour, Monday-Friday
+    - cron: "0 * * * 1-5"
+  workflow_dispatch:
+    inputs:
+      retrain:
+        description: "Force ML model retrain"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  update-fund:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run NNC hourly paper update
+        run: |
+          # Retrain weekly on Monday at 00:00 UTC or when manually triggered
+          if [ "${{ github.event.inputs.retrain }}" = "true" ] || { [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" = "00" ]; }; then
+            python scripts/run_daily_update.py --retrain
+          else
+            python scripts/run_daily_update.py
+          fi
+
+      - name: Commit updated JSON feeds & model
+        run: |
+          git config user.name "nnc-bot"
+          git config user.email "nnc-bot@users.noreply.github.com"
+          git add data/ models/
+          git diff --staged --quiet || git commit -m "chore: hourly NNC fund update ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nesisuksi Negyvensi Capital - Live Quant Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #1f2a3d;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --green: #22c55e;
+      --red: #ef4444;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .pos {
+      color: var(--green);
+    }
+
+    .neg {
+      color: var(--red);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      margin: 24px 0 12px;
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: #1e293b;
+      color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <h1>NESISUKSI NEGYVENSI</h1>
+      <div class="meta" id="subtitle">What's up vanilla face...</div>
+    </div>
+    <div class="pill" id="regime-pill">reg: —</div>
+  </header>
+
+  <div class="grid" id="kpi-grid"></div>
+
+  <div class="card">
+    <div class="label" style="margin-bottom: 10px;">Nesisuksi Negyvensi vs. S&amp;P 500 Total Return ($100,000 Base)
+    </div>
+    <canvas id="navChart" height="100"></canvas>
+  </div>
+
+  <h2 class="section-title">Current Portfolio Allocation &amp; ML Forecasts</h2>
+  <div class="card" style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Ticker</th>
+          <th>Weight</th>
+          <th>Value</th>
+          <th>21d Exp. Alpha</th>
+          <th>80% CI</th>
+          <th>Risk Share</th>
+          <th>Top ML Drivers</th>
+        </tr>
+      </thead>
+      <tbody id="holdings-body"></tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title">Latest Quantitative Decisions &amp; Rationale</h2>
+  <div id="decisions-list"></div>
+
+  <script>
+    // Published data endpoint. Locally you can temporarily use "../data".
+    // Before DNS is live, you can use "data" to test on the github.io URL.
+    const DATA_BASE = "https://pocius.fun/data";
+
+    const fmtPct = (v) => (v === null || v === undefined) ? "—" : `${(v * 100).toFixed(2)}%`;
+    const fmtUsd = (v) => `$${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    async function loadDashboard() {
+      const [summary, timeseries, holdings, decisions] = await Promise.all([
+        fetch(`${DATA_BASE}/summary.json`).then(r => r.json()),
+        fetch(`${DATA_BASE}/timeseries.json`).then(r => r.json()),
+        fetch(`${DATA_BASE}/holdings.json`).then(r => r.json()),
+        fetch(`${DATA_BASE}/decisions.json`).then(r => r.json()),
+      ]);
+
+      document.getElementById("subtitle").textContent =
+        `Model: ${summary.model.name} | Market Date: ${summary.latest_market_date} | Updated: ${summary.last_updated_utc}`;
+      document.getElementById("regime-pill").textContent =
+        `Regime: ${summary.regime.regime} (VIX ${summary.regime.vix_level})`;
+
+      const m = summary.metrics;
+      const kpis = [
+        ["NNC NAV", fmtUsd(summary.current_nav), ""],
+        ["S&P 500 NAV", fmtUsd(summary.sp500_nav), ""],
+        ["Excess Return", fmtPct(m.excess_return), m.excess_return >= 0 ? "pos" : "neg"],
+        ["Sharpe / Sortino", `${m.sharpe_ratio} / ${m.sortino_ratio}`, ""],
+        ["Ann. Alpha / Beta", `${fmtPct(m.annualized_alpha)} / ${m.beta}`, ""],
+        ["Max Drawdown", `${fmtPct(m.max_drawdown)} (S&P ${fmtPct(m.sp500_max_drawdown)})`, ""],
+      ];
+      document.getElementById("kpi-grid").innerHTML = kpis.map(([label, val, cls]) => `
+        <div class="card">
+          <div class="label">${label}</div>
+          <div class="val ${cls}">${val}</div>
+        </div>
+      `).join("");
+
+      new Chart(document.getElementById("navChart"), {
+        type: "line",
+        data: {
+          labels: timeseries.map(d => d.date),
+          datasets: [
+            { label: "NNC Fund", data: timeseries.map(d => d.fund_nav), borderColor: "#38bdf8", tension: 0.15, pointRadius: 0 },
+            { label: "S&P 500 TR", data: timeseries.map(d => d.sp500_nav), borderColor: "#8b9bb4", borderDash: [5, 5], tension: 0.15, pointRadius: 0 }
+          ]
+        },
+        options: { plugins: { legend: { labels: { color: "#e6edf7" } } }, scales: { x: { ticks: { color: "#8b9bb4" } }, y: { ticks: { color: "#8b9bb4" } } } }
+      });
+
+      document.getElementById("holdings-body").innerHTML = holdings.map(h => `
+        <tr>
+          <td><strong>${h.ticker}</strong><br><span class="meta">${h.name}</span></td>
+          <td>${fmtPct(h.weight)}</td>
+          <td>${fmtUsd(h.dollar_value)}</td>
+          <td class="${h.expected_excess_return_21d >= 0 ? "pos" : "neg"}">${fmtPct(h.expected_excess_return_21d)}</td>
+          <td>[${fmtPct(h.confidence_interval_80pct[0])}, ${fmtPct(h.confidence_interval_80pct[1])}]</td>
+          <td>${fmtPct(h.risk_contribution)}</td>
+          <td>${(h.top_drivers || []).map(d => `${d.feature} (${d.contribution >= 0 ? "+" : ""}${d.contribution.toFixed(4)})`).join(", ")}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("decisions-list").innerHTML = decisions.slice(0, 5).map(d => `
+        <div class="card" style="margin-bottom:12px;">
+          <div><strong>${d.date}</strong> — NAV: ${fmtUsd(d.nav_after_cost)} (Tx Cost: ${fmtUsd(d.tx_cost)})</div>
+          <div class="meta" style="margin-top:6px;">
+            Equity: ${fmtPct(d.rationale.allocation_summary.equity_weight)} |
+            Defensive/Cash: ${fmtPct(d.rationale.allocation_summary.defensive_and_cash_weight)} |
+            Ex-Ante Beta: ${d.rationale.allocation_summary.ex_ante_beta} |
+            Regime: ${d.rationale.regime.regime}
+          </div>
+          <div class="meta" style="margin-top:6px;">
+            Invalidation Risks: ${d.rationale.invalidation_risks.join(" • ")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    loadDashboard().catch(err => {
+      document.getElementById("subtitle").textContent = "No live data found yet. Run scripts/run_daily_update.py first.";
+      console.error(err);
+    });
+  </script>
+</body>
+
+</html>
