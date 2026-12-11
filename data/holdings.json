@@ -4,28 +4,28 @@
     "name": "ARM",
     "weight": 0.15,
     "dollar_value": 14992.5,
-    "expected_excess_return_21d": 0.019861,
+    "expected_excess_return_21d": 0.021276,
     "confidence_interval_80pct": [
-      -0.082133,
-      0.146088
+      -0.080672,
+      0.151437
     ],
-    "uncertainty": 0.114111,
-    "risk_contribution": 0.2145,
+    "uncertainty": 0.116054,
+    "risk_contribution": 0.0,
     "top_drivers": [
       {
         "feature": "ret_63d",
-        "contribution": 0.026179,
-        "value": -0.34
-      },
-      {
-        "feature": "beta_63d",
-        "contribution": -0.013439,
-        "value": 3.6115
+        "contribution": 0.027603,
+        "value": -0.3433
       },
       {
         "feature": "ret_21d",
-        "contribution": 0.012848,
-        "value": -0.2243
+        "contribution": 0.014487,
+        "value": -0.2282
+      },
+      {
+        "feature": "beta_63d",
+        "contribution": -0.01236,
+        "value": 3.61
       }
     ]
   },
@@ -34,28 +34,28 @@
     "name": "CSGP",
     "weight": 0.15,
     "dollar_value": 14992.5,
-    "expected_excess_return_21d": 0.017906,
+    "expected_excess_return_21d": 0.022607,
     "confidence_interval_80pct": [
-      -0.095269,
-      0.132224
+      -0.092981,
+      0.146994
     ],
-    "uncertainty": 0.113747,
-    "risk_contribution": 0.0098,
+    "uncertainty": 0.119988,
+    "risk_contribution": 0.0248,
     "top_drivers": [
       {
         "feature": "bench_dist_sma200",
-        "contribution": -0.015684,
-        "value": -0.0335
+        "contribution": -0.019816,
+        "value": -0.0374
       },
       {
         "feature": "amihud_21d",
-        "contribution": 0.014717,
+        "contribution": 0.018081,
         "value": 0.0002
       },
       {
         "feature": "vol_21d",
-        "contribution": 0.010825,
-        "value": 0.5311
+        "contribution": 0.013024,
+        "value": 0.5314
       }
     ]
   },
@@ -64,28 +64,28 @@
     "name": "INTC",
     "weight": 0.15,
     "dollar_value": 14992.5,
-    "expected_excess_return_21d": 0.030068,
+    "expected_excess_return_21d": 0.0338,
     "confidence_interval_80pct": [
-      -0.082591,
-      0.158873
+      -0.081,
+      0.164731
     ],
-    "uncertainty": 0.120732,
-    "risk_contribution": 0.2294,
+    "uncertainty": 0.122866,
+    "risk_contribution": 0.2404,
     "top_drivers": [
       {
         "feature": "ret_63d",
-        "contribution": 0.031362,
-        "value": -0.4345
+        "contribution": 0.033733,
+        "value": -0.4377
       },
       {
         "feature": "rank_ret_63d",
-        "contribution": -0.013861,
+        "contribution": -0.01486,
         "value": 0.019
       },
       {
         "feature": "dist_sma200",
-        "contribution": 0.01131,
-        "value": -0.3778
+        "contribution": 0.011725,
+        "value": -0.3813
       }
     ]
   },
@@ -94,28 +94,28 @@
     "name": "MSTR",
     "weight": 0.15,
     "dollar_value": 14992.5,
-    "expected_excess_return_21d": 0.028888,
+    "expected_excess_return_21d": 0.030892,
     "confidence_interval_80pct": [
-      -0.092278,
-      0.198131
+      -0.092562,
+      0.201798
     ],
-    "uncertainty": 0.145205,
-    "risk_contribution": 0.246,
+    "uncertainty": 0.14718,
+    "risk_contribution": 0.2741,
     "top_drivers": [
       {
         "feature": "ret_63d",
-        "contribution": 0.02486,
-        "value": -0.5524
+        "contribution": 0.025306,
+        "value": -0.5607
       },
       {
         "feature": "ret_21d",
-        "contribution": 0.023866,
-        "value": -0.499
+        "contribution": 0.022737,
+        "value": -0.5083
       },
       {
         "feature": "rsi_14",
-        "contribution": 0.014196,
-        "value": 0.2774
+        "contribution": 0.014297,
+        "value": 0.2728
       }
     ]
   },
@@ -124,28 +124,28 @@
     "name": "NVDA",
     "weight": 0.15,
     "dollar_value": 14992.5,
-    "expected_excess_return_21d": 0.014766,
+    "expected_excess_return_21d": 0.01678,
     "confidence_interval_80pct": [
-      -0.088048,
-      0.129868
+      -0.087816,
+      0.133807
     ],
-    "uncertainty": 0.108958,
+    "uncertainty": 0.110812,
     "risk_contribution": 0.0,
     "top_drivers": [
       {
         "feature": "ret_63d",
-        "contribution": 0.019556,
-        "value": -0.3927
+        "contribution": 0.020066,
+        "value": -0.3945
       },
       {
         "feature": "ret_21d",
-        "contribution": 0.013857,
-        "value": -0.2626
+        "contribution": 0.014502,
+        "value": -0.2648
       },
       {
         "feature": "vol_ratio_21_63",
-        "contribution": -0.011658,
-        "value": 1.6109
+        "contribution": -0.012416,
+        "value": 1.6106
       }
     ]
   },
@@ -154,28 +154,28 @@
     "name": "SPDR Gold Shares",
     "weight": 0.15,
     "dollar_value": 14992.5,
-    "expected_excess_return_21d": 0.003515,
+    "expected_excess_return_21d": 0.003192,
     "confidence_interval_80pct": [
-      -0.044317,
-      0.05019
+      -0.045024,
+      0.050452
     ],
-    "uncertainty": 0.047254,
-    "risk_contribution": 0.0537,
+    "uncertainty": 0.047738,
+    "risk_contribution": 0.0614,
     "top_drivers": [
       {
         "feature": "vix_level",
-        "contribution": -0.002516,
-        "value": 22.75
+        "contribution": -0.002931,
+        "value": 23.4
       },
       {
         "feature": "amihud_21d",
-        "contribution": -0.002241,
+        "contribution": -0.002276,
         "value": 0.0
       },
       {
         "feature": "vol_ratio_21_63",
-        "contribution": 0.001767,
-        "value": 1.2269
+        "contribution": 0.001903,
+        "value": 1.2255
       }
     ]
   },
@@ -184,28 +184,28 @@
     "name": "CRWD",
     "weight": 0.1,
     "dollar_value": 9995.0,
-    "expected_excess_return_21d": 0.014511,
+    "expected_excess_return_21d": 0.015987,
     "confidence_interval_80pct": [
-      -0.092074,
-      0.121315
+      -0.091272,
+      0.127743
     ],
-    "uncertainty": 0.106695,
-    "risk_contribution": 0.125,
+    "uncertainty": 0.109507,
+    "risk_contribution": 0.0,
     "top_drivers": [
       {
         "feature": "vol_21d",
-        "contribution": 0.013753,
-        "value": 0.8689
+        "contribution": 0.013964,
+        "value": 0.8696
       },
       {
         "feature": "bench_vol_21d",
-        "contribution": 0.00699,
-        "value": 0.2731
+        "contribution": 0.007226,
+        "value": 0.2716
       },
       {
         "feature": "credit_spread_21d",
-        "contribution": -0.005032,
-        "value": -0.014
+        "contribution": -0.004514,
+        "value": -0.0134
       }
     ]
   }
