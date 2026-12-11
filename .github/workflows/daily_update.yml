@@ -32,12 +32,15 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run NNC hourly paper update
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
           # Retrain weekly on Monday at 00:00 UTC or when manually triggered
           if [ "${{ github.event.inputs.retrain }}" = "true" ] || { [ "$(date -u +%u)" = "1" ] && [ "$(date -u +%H)" = "00" ]; }; then
-            python scripts/run_daily_update.py --retrain
+            python scripts/run_daily_update.py --retrain --execute-alpaca
           else
-            python scripts/run_daily_update.py
+            python scripts/run_daily_update.py --execute-alpaca
           fi
 
       - name: Commit updated JSON feeds & model

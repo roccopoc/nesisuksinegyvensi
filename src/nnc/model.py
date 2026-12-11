@@ -19,6 +19,7 @@ except (ImportError, OSError):
     HAS_LIGHTGBM = False
 
 from .features import FEATURE_COLUMNS
+from .nn_model import TorchAlphaRegressor
 
 
 @dataclass
@@ -33,6 +34,7 @@ class AssetPrediction:
     uncertainty: float
     ridge_pred: float
     gbm_pred: float
+    nn_pred: float
     top_drivers: List[Dict[str, float]]
 
 
@@ -65,12 +67,15 @@ def _make_gbm(objective: str = "regression", alpha: float = 0.5, random_state: i
 
 
 class NNCAlphaModel:
-    """Ensemble of LightGBM Quantile/Mean + Ridge for excess return & uncertainty."""
+    """Ensemble of PyTorch QuantileResNet + LightGBM/HGBR + Ridge for excess return & uncertainty."""
 
-    def __init__(self, random_state: int = 42):
+    def __init__(self, random_state: int = 42, nn_epochs: int = 18):
         self.random_state = random_state
-        self.model_name = "LGBM_Quantile_Ridge_Ensemble" if HAS_LIGHTGBM else "HGBR_Quantile_Ridge_Ensemble"
+        gbm_tag = "LGBM" if HAS_LIGHTGBM else "HGBR"
+        self.model_name = f"PyTorchResNet_{gbm_tag}_Ridge_Ensemble"
         self.imputer = SimpleImputer(strategy="median")
+        self.nn_scaler = StandardScaler()
+        self.nn = TorchAlphaRegressor(epochs=nn_epochs, random_state=random_state)
         self.ridge = Pipeline(
             [
                 ("scaler", StandardScaler()),
@@ -91,6 +96,8 @@ class NNCAlphaModel:
         y_clean = y.loc[valid].clip(-0.35, 0.35)  # Winsorize extreme tail targets during training
 
         X_imp = self.imputer.fit_transform(X_clean)
+        X_nn = np.clip(self.nn_scaler.fit_transform(X_imp), -8.0, 8.0)
+        self.nn.fit(X_nn, y_clean.to_numpy(dtype=np.float32))
         self.ridge.fit(X_imp, y_clean)
         self.gbm_mean.fit(X_imp, y_clean)
         self.gbm_q10.fit(X_imp, y_clean)
@@ -107,22 +114,25 @@ class NNCAlphaModel:
 
         X_sub = X_date[self.feature_names_]
         X_imp = self.imputer.transform(X_sub)
+        X_nn = np.clip(self.nn_scaler.transform(X_imp), -8.0, 8.0)
 
+        nn_q10, nn_q50, nn_q90, nn_contribs = self.nn.predict_quantiles_and_attributions(X_nn)
         ridge_preds = self.ridge.predict(X_imp)
         gbm_preds = self.gbm_mean.predict(X_imp)
-        q10_preds = self.gbm_q10.predict(X_imp)
-        q90_preds = self.gbm_q90.predict(X_imp)
+        gbm_q10 = self.gbm_q10.predict(X_imp)
+        gbm_q90 = self.gbm_q90.predict(X_imp)
 
-        # Blend 70% GBM + 30% Ridge for stability
-        blended = 0.70 * gbm_preds + 0.30 * ridge_preds
+        # Blend 40% PyTorch ResNet + 40% GBM + 20% Ridge
+        blended = 0.40 * nn_q50 + 0.40 * gbm_preds + 0.20 * ridge_preds
+        q10_preds = 0.50 * nn_q10 + 0.50 * gbm_q10
+        q90_preds = 0.50 * nn_q90 + 0.50 * gbm_q90
 
         # Compute per-asset feature contributions
         if HAS_LIGHTGBM:
-            contribs = self.gbm_mean.predict(X_imp, pred_contrib=True)[:, :-1]
+            gbm_contribs = self.gbm_mean.predict(X_imp, pred_contrib=True)[:, :-1]
+            contribs = 0.5 * nn_contribs + 0.5 * gbm_contribs
         else:
-            coefs = self.ridge.named_steps["reg"].coef_
-            scaled = self.ridge.named_steps["scaler"].transform(X_imp)
-            contribs = scaled * coefs
+            contribs = nn_contribs
 
         results: Dict[str, AssetPrediction] = {}
         for i, ticker in enumerate(X_sub.index):
@@ -150,6 +160,7 @@ class NNCAlphaModel:
                 uncertainty=uncertainty,
                 ridge_pred=float(ridge_preds[i]),
                 gbm_pred=float(gbm_preds[i]),
+                nn_pred=float(nn_q50[i]),
                 top_drivers=top_drivers,
             )
 

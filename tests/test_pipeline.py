@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from nnc.backtest import run_walk_forward_backtest
+from nnc.broker_alpaca import compute_rebalance_orders, sync_portfolio_to_alpaca
 from nnc.config import FundConfig
 from nnc.data import MarketData
 from nnc.features import FEATURE_COLUMNS, build_feature_panel
@@ -61,14 +62,16 @@ def test_feature_panel_and_model_roundtrip():
     last_date = data.prices.index[-1]
     assert target.xs(last_date, level="date").isna().all()
 
-    model = NNCAlphaModel(random_state=42)
+    model = NNCAlphaModel(random_state=42, nn_epochs=4)
     model.fit(panel, target)
+    assert "PyTorchResNet" in model.model_name
     X_latest = panel.xs(last_date, level="date")
     preds = model.predict_cross_section(X_latest)
     assert set(preds.keys()) == set(data.prices.columns)
     for pred in preds.values():
         assert pred.q10 <= pred.q50 <= pred.q90
         assert pred.uncertainty > 0.0
+        assert isinstance(pred.nn_pred, float)
         assert len(pred.top_drivers) == 3
 
     regime = detect_market_regime(X_latest)
@@ -116,3 +119,20 @@ def test_optimizer_constraints_and_backtest_and_paper_ledger(tmp_path: Path):
     # Verify metrics function directly
     m = compute_performance_metrics(bt.fund_nav, bt.bench_nav)
     assert isinstance(m["total_fund_return"], float)
+
+
+def test_alpaca_rebalance_order_diff_and_env_skip(monkeypatch):
+    monkeypatch.delenv("ALPACA_API_KEY", raising=False)
+    monkeypatch.delenv("ALPACA_SECRET_KEY", raising=False)
+    res = sync_portfolio_to_alpaca({"NVDA": 0.1, "BIL": 0.9})
+    assert res["status"] == "skipped"
+
+    plan = compute_rebalance_orders(
+        target_weights={"NVDA": 0.12, "AAPL": 0.10, "BIL": 0.78},
+        current_positions={"NVDA": 5_000.0, "TSLA": 4_000.0, "BIL": 91_000.0},
+        account_equity=100_000.0,
+    )
+    assert plan["closes"] == ["TSLA"]
+    assert any(o["symbol"] == "BIL" and o["side"] == "sell" for o in plan["sells"])
+    assert any(o["symbol"] == "NVDA" and o["side"] == "buy" for o in plan["buys"])
+    assert any(o["symbol"] == "AAPL" and o["side"] == "buy" for o in plan["buys"])

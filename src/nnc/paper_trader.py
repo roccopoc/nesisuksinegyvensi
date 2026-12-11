@@ -43,6 +43,7 @@ def _build_rationale(
                 "uncertainty": round(p.uncertainty, 6),
                 "ridge_pred_21d": round(p.ridge_pred, 6),
                 "gbm_pred_21d": round(p.gbm_pred, 6),
+                "nn_pred_21d": round(p.nn_pred, 6),
                 "risk_contribution": opt.risk_contributions.get(ticker, 0.0),
                 "top_drivers": p.top_drivers,
             }
