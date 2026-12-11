@@ -1,6 +1,6 @@
 {
   "fund_name": "Nesisuksi Negyvensi Capital (NNC)",
-  "last_updated_utc": "2026-12-11T15:38:32Z",
+  "last_updated_utc": "2026-12-11T17:20:54Z",
   "latest_market_date": "2026-12-11",
   "inception_date": "2026-12-11",
   "initial_capital": 100000.0,
@@ -8,16 +8,57 @@
   "sp500_nav": 100000.0,
   "regime": {
     "regime": "neutral_transitional",
-    "vix_level": 25.05,
-    "bench_vol_21d": 0.2718,
-    "bench_dist_sma200": -0.0368,
-    "credit_spread_21d": -0.0161,
-    "yield_curve_10y_3m": 0.629
+    "vix_level": 23.6,
+    "bench_vol_21d": 0.2736,
+    "bench_dist_sma200": -0.0326,
+    "credit_spread_21d": -0.0149,
+    "yield_curve_10y_3m": 0.634
   },
   "model": {
-    "name": "PyTorchResNet_HGBR_Ridge_Ensemble",
+    "name": "PyTorchResNet_LGBM_Ridge_Ensemble",
     "train_samples": 270387,
-    "global_feature_importance": []
+    "global_feature_importance": [
+      {
+        "feature": "yield_curve_10y_3m",
+        "importance": 0.0905
+      },
+      {
+        "feature": "bench_vol_21d",
+        "importance": 0.0702
+      },
+      {
+        "feature": "vol_63d",
+        "importance": 0.0698
+      },
+      {
+        "feature": "credit_spread_21d",
+        "importance": 0.0651
+      },
+      {
+        "feature": "bench_dist_sma200",
+        "importance": 0.0627
+      },
+      {
+        "feature": "beta_63d",
+        "importance": 0.0607
+      },
+      {
+        "feature": "amihud_21d",
+        "importance": 0.0607
+      },
+      {
+        "feature": "ret_252d",
+        "importance": 0.0532
+      },
+      {
+        "feature": "vol_ratio_21_63",
+        "importance": 0.0516
+      },
+      {
+        "feature": "downside_vol_21d",
+        "importance": 0.046
+      }
+    ]
   },
   "metrics": {
     "total_fund_return": 0.0,
