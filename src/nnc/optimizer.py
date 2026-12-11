@@ -70,15 +70,29 @@ def optimize_portfolio(
     if w_prev.sum() == 0:
         w_prev = np.ones(n) / n
 
-    # Bounds: cap single-stock concentration, defensive ETFs, and allow up to 100% cash (BIL)
+    # Bounds: cap single-stock concentration, defensive ETFs, and idle cash (BIL)
     def _upper_bound(ticker: str) -> float:
         if ticker == "BIL":
-            return 1.0
+            return config.max_cash_weight
         if ticker in config.defensive_tickers:
             return config.max_defensive_weight
         return config.max_stock_weight
 
     bounds = [(0.0, _upper_bound(t)) for t in tickers]
+
+    # Dynamic hedge sleeve & aggressive equity sleeve based on market regime
+    equity_idx = [i for i, t in enumerate(tickers) if t in config.equity_tickers]
+    hedge_idx = [i for i, t in enumerate(tickers) if t in config.defensive_tickers and t != "BIL"]
+
+    if regime == "high_vol_stress":
+        min_hedge = 0.25
+        min_eq = 0.55
+    elif regime == "risk_on_expansion":
+        min_hedge = 0.10
+        min_eq = 0.80
+    else:
+        min_hedge = 0.15
+        min_eq = config.min_stock_weight
 
     def objective(w: np.ndarray) -> float:
         port_ret = float(w @ mu_adj)
@@ -87,13 +101,18 @@ def optimize_portfolio(
         # Minimize negative utility
         return -(port_ret - 0.5 * risk_aversion * port_var - turnover_cost)
 
-    constraints = ({"type": "eq", "fun": lambda w: np.sum(w) - 1.0},)
+    constraints = [{"type": "eq", "fun": lambda w: np.sum(w) - 1.0}]
+    if hedge_idx:
+        constraints.append({"type": "ineq", "fun": lambda w: np.sum(w[hedge_idx]) - min_hedge})
+    if equity_idx:
+        constraints.append({"type": "ineq", "fun": lambda w: np.sum(w[equity_idx]) - min_eq})
+
     res = minimize(
         objective,
         x0=w_prev,
         method="SLSQP",
         bounds=bounds,
-        constraints=constraints,
+        constraints=tuple(constraints),
         options={"maxiter": 300, "ftol": 1e-9},
     )
 

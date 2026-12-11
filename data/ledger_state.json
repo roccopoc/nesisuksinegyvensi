@@ -1,429 +1,276 @@
 {
-  "inception_date": "2026-12-10",
+  "inception_date": "2026-12-11",
   "initial_capital": 100000.0,
   "current_weights": {
-    "ARM": 0.102721,
-    "BIIB": 0.12233,
-    "CDW": 0.12233,
-    "CTSH": 0.035978,
-    "GEHC": 0.088589,
-    "GFS": 0.066585,
-    "INTC": 0.12233,
-    "MSTR": 0.035523,
-    "PYPL": 0.063043,
-    "TEAM": 0.015389,
-    "VRSK": 0.049232,
-    "BIL": 0.175949
+    "ARM": 0.15,
+    "CRWD": 0.1,
+    "CSGP": 0.15,
+    "INTC": 0.15,
+    "MSTR": 0.15,
+    "NVDA": 0.15,
+    "GLD": 0.15
   },
-  "last_rebalance_date": "2026-12-10",
+  "last_rebalance_date": "2026-12-11",
   "nav_history": [
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "fund_nav": 99950.0,
       "sp500_nav": 100000.0
     }
   ],
   "decisions": [
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "nav_after_cost": 99950.0,
       "tx_cost": 50.0,
       "rationale": {
-        "model_used": "HGBR_Quantile_Ridge_Ensemble",
-        "train_samples": 269127,
+        "model_used": "PyTorchResNet_HGBR_Ridge_Ensemble",
+        "train_samples": 270387,
         "regime": {
           "regime": "neutral_transitional",
-          "vix_level": 25.97,
-          "bench_vol_21d": 0.2768,
-          "bench_dist_sma200": -0.04,
-          "credit_spread_21d": -0.0142,
-          "yield_curve_10y_3m": 0.689
+          "vix_level": 25.61,
+          "bench_vol_21d": 0.2715,
+          "bench_dist_sma200": -0.0375,
+          "credit_spread_21d": -0.0162,
+          "yield_curve_10y_3m": 0.627
         },
         "allocation_summary": {
-          "equity_weight": 0.824,
-          "defensive_and_cash_weight": 0.1759,
-          "expected_annual_excess_return": 0.337296,
-          "expected_annual_volatility": 0.259537,
-          "ex_ante_beta": 1.2745,
+          "equity_weight": 0.85,
+          "defensive_and_cash_weight": 0.15,
+          "expected_annual_excess_return": 0.513423,
+          "expected_annual_volatility": 0.406174,
+          "ex_ante_beta": 2.1108,
           "turnover": 1.0
         },
         "positions": [
           {
-            "ticker": "BIL",
-            "name": "SPDR 1-3 Month T-Bill (Cash)",
-            "weight": 0.175949,
-            "expected_excess_return_21d": -0.003652,
+            "ticker": "ARM",
+            "name": "ARM",
+            "weight": 0.15,
+            "expected_excess_return_21d": 0.024841,
             "confidence_interval_80pct": [
-              -0.078393,
-              0.046745
+              -0.080023,
+              0.154482
             ],
-            "uncertainty": 0.062569,
-            "ridge_pred_21d": 0.009646,
-            "gbm_pred_21d": -0.009351,
-            "risk_contribution": 0.0101,
+            "uncertainty": 0.117252,
+            "ridge_pred_21d": 0.011691,
+            "gbm_pred_21d": 0.029484,
+            "nn_pred_21d": 0.026774,
+            "risk_contribution": 0.2588,
             "top_drivers": [
-              {
-                "feature": "rank_vol_21d",
-                "contribution": -0.01397,
-                "value": 0.0095
-              },
-              {
-                "feature": "mom_21d_vol_adj",
-                "contribution": 0.013923,
-                "value": 1.7253
-              },
-              {
-                "feature": "beta_63d",
-                "contribution": 0.012545,
-                "value": 0.0004
-              }
-            ]
-          },
-          {
-            "ticker": "BIIB",
-            "name": "BIIB",
-            "weight": 0.12233,
-            "expected_excess_return_21d": 0.018528,
-            "confidence_interval_80pct": [
-              -0.116744,
-              0.14366
-            ],
-            "uncertainty": 0.130202,
-            "ridge_pred_21d": 0.018857,
-            "gbm_pred_21d": 0.018387,
-            "risk_contribution": 0.0641,
-            "top_drivers": [
-              {
-                "feature": "dist_sma200",
-                "contribution": 0.015225,
-                "value": 0.4188
-              },
               {
                 "feature": "ret_63d",
-                "contribution": -0.011123,
-                "value": 0.388
+                "contribution": 0.050649,
+                "value": -0.367
               },
               {
-                "feature": "vol_ratio_21_63",
-                "contribution": -0.007692,
-                "value": 1.5039
+                "feature": "ret_21d",
+                "contribution": 0.030866,
+                "value": -0.256
+              },
+              {
+                "feature": "rank_ret_21d",
+                "contribution": -0.023147,
+                "value": 0.0286
               }
             ]
           },
           {
-            "ticker": "CDW",
-            "name": "CDW",
-            "weight": 0.12233,
-            "expected_excess_return_21d": 0.035238,
+            "ticker": "CSGP",
+            "name": "CSGP",
+            "weight": 0.15,
+            "expected_excess_return_21d": 0.020984,
             "confidence_interval_80pct": [
-              -0.126074,
-              0.192229
+              -0.089481,
+              0.137615
             ],
-            "uncertainty": 0.159152,
-            "ridge_pred_21d": 0.021245,
-            "gbm_pred_21d": 0.041235,
-            "risk_contribution": 0.1346,
+            "uncertainty": 0.113548,
+            "ridge_pred_21d": 0.014744,
+            "gbm_pred_21d": 0.018412,
+            "nn_pred_21d": 0.026676,
+            "risk_contribution": -0.0139,
             "top_drivers": [
               {
-                "feature": "dist_sma200",
-                "contribution": 0.007669,
-                "value": 0.2462
+                "feature": "bench_dist_sma200",
+                "contribution": -0.037351,
+                "value": -0.0375
               },
               {
-                "feature": "vol_63d",
-                "contribution": 0.006372,
-                "value": 0.5347
+                "feature": "amihud_21d",
+                "contribution": 0.034,
+                "value": 0.0003
               },
               {
-                "feature": "bench_vol_21d",
-                "contribution": 0.005454,
-                "value": 0.2768
+                "feature": "vol_21d",
+                "contribution": 0.029735,
+                "value": 0.5324
               }
             ]
           },
           {
             "ticker": "INTC",
             "name": "INTC",
-            "weight": 0.12233,
-            "expected_excess_return_21d": 0.075596,
+            "weight": 0.15,
+            "expected_excess_return_21d": 0.029233,
             "confidence_interval_80pct": [
-              -0.150765,
-              0.238317
+              -0.083268,
+              0.159684
             ],
-            "uncertainty": 0.194541,
-            "ridge_pred_21d": 0.028327,
-            "gbm_pred_21d": 0.095855,
-            "risk_contribution": 0.3046,
+            "uncertainty": 0.121476,
+            "ridge_pred_21d": 0.014601,
+            "gbm_pred_21d": 0.031555,
+            "nn_pred_21d": 0.034226,
+            "risk_contribution": 0.243,
             "top_drivers": [
               {
-                "feature": "beta_63d",
-                "contribution": -0.025235,
-                "value": 3.2567
+                "feature": "ret_63d",
+                "contribution": 0.057918,
+                "value": -0.4401
+              },
+              {
+                "feature": "rank_ret_63d",
+                "contribution": -0.030279,
+                "value": 0.019
               },
               {
                 "feature": "dist_sma200",
-                "contribution": -0.020458,
-                "value": -0.3965
-              },
-              {
-                "feature": "vol_63d",
-                "contribution": 0.020424,
-                "value": 0.9894
-              }
-            ]
-          },
-          {
-            "ticker": "ARM",
-            "name": "ARM",
-            "weight": 0.102721,
-            "expected_excess_return_21d": 0.059484,
-            "confidence_interval_80pct": [
-              -0.124009,
-              0.243799
-            ],
-            "uncertainty": 0.183904,
-            "ridge_pred_21d": 0.025129,
-            "gbm_pred_21d": 0.074208,
-            "risk_contribution": 0.281,
-            "top_drivers": [
-              {
-                "feature": "beta_63d",
-                "contribution": -0.029547,
-                "value": 3.6284
-              },
-              {
-                "feature": "vol_63d",
-                "contribution": 0.020522,
-                "value": 0.9926
-              },
-              {
-                "feature": "dist_sma200",
-                "contribution": -0.018793,
-                "value": -0.3584
-              }
-            ]
-          },
-          {
-            "ticker": "GEHC",
-            "name": "GEHC",
-            "weight": 0.088589,
-            "expected_excess_return_21d": 0.008861,
-            "confidence_interval_80pct": [
-              -0.110458,
-              0.102646
-            ],
-            "uncertainty": 0.106552,
-            "ridge_pred_21d": 0.011921,
-            "gbm_pred_21d": 0.007549,
-            "risk_contribution": 0.0235,
-            "top_drivers": [
-              {
-                "feature": "rank_vol_21d",
-                "contribution": -0.006989,
-                "value": 0.2571
-              },
-              {
-                "feature": "beta_63d",
-                "contribution": 0.006964,
-                "value": 0.4815
-              },
-              {
-                "feature": "bench_vol_21d",
-                "contribution": 0.005454,
-                "value": 0.2768
-              }
-            ]
-          },
-          {
-            "ticker": "GFS",
-            "name": "GFS",
-            "weight": 0.066585,
-            "expected_excess_return_21d": 0.039156,
-            "confidence_interval_80pct": [
-              -0.111398,
-              0.21829
-            ],
-            "uncertainty": 0.164844,
-            "ridge_pred_21d": 0.02328,
-            "gbm_pred_21d": 0.04596,
-            "risk_contribution": 0.1039,
-            "top_drivers": [
-              {
-                "feature": "dist_sma200",
-                "contribution": -0.017549,
-                "value": -0.33
-              },
-              {
-                "feature": "beta_63d",
-                "contribution": -0.013824,
-                "value": 2.2732
-              },
-              {
-                "feature": "vol_63d",
-                "contribution": 0.010502,
-                "value": 0.6684
-              }
-            ]
-          },
-          {
-            "ticker": "PYPL",
-            "name": "PYPL",
-            "weight": 0.063043,
-            "expected_excess_return_21d": 0.007406,
-            "confidence_interval_80pct": [
-              -0.091731,
-              0.086608
-            ],
-            "uncertainty": 0.08917,
-            "ridge_pred_21d": 0.010872,
-            "gbm_pred_21d": 0.005921,
-            "risk_contribution": 0.0274,
-            "top_drivers": [
-              {
-                "feature": "bench_vol_21d",
-                "contribution": 0.005454,
-                "value": 0.2768
-              },
-              {
-                "feature": "vix_level",
-                "contribution": -0.004981,
-                "value": 25.97
-              },
-              {
-                "feature": "vix_z63",
-                "contribution": 0.003939,
-                "value": 1.4973
-              }
-            ]
-          },
-          {
-            "ticker": "VRSK",
-            "name": "VRSK",
-            "weight": 0.049232,
-            "expected_excess_return_21d": 0.003776,
-            "confidence_interval_80pct": [
-              -0.12314,
-              0.119292
-            ],
-            "uncertainty": 0.121216,
-            "ridge_pred_21d": 0.012893,
-            "gbm_pred_21d": -0.000131,
-            "risk_contribution": -0.0163,
-            "top_drivers": [
-              {
-                "feature": "beta_63d",
-                "contribution": 0.020898,
-                "value": -0.7195
-              },
-              {
-                "feature": "corr_bench_63d",
-                "contribution": -0.013407,
-                "value": -0.3969
-              },
-              {
-                "feature": "bench_vol_21d",
-                "contribution": 0.005454,
-                "value": 0.2768
-              }
-            ]
-          },
-          {
-            "ticker": "CTSH",
-            "name": "CTSH",
-            "weight": 0.035978,
-            "expected_excess_return_21d": 0.010589,
-            "confidence_interval_80pct": [
-              -0.128414,
-              0.14121
-            ],
-            "uncertainty": 0.134812,
-            "ridge_pred_21d": 0.023429,
-            "gbm_pred_21d": 0.005086,
-            "risk_contribution": -0.0019,
-            "top_drivers": [
-              {
-                "feature": "beta_63d",
-                "contribution": 0.01504,
-                "value": -0.2146
-              },
-              {
-                "feature": "corr_bench_63d",
-                "contribution": -0.008834,
-                "value": -0.1017
-              },
-              {
-                "feature": "bench_vol_21d",
-                "contribution": 0.005454,
-                "value": 0.2768
+                "contribution": 0.022156,
+                "value": -0.3839
               }
             ]
           },
           {
             "ticker": "MSTR",
             "name": "MSTR",
-            "weight": 0.035523,
-            "expected_excess_return_21d": 0.054793,
+            "weight": 0.15,
+            "expected_excess_return_21d": 0.027051,
             "confidence_interval_80pct": [
-              -0.17985,
-              0.282149
+              -0.09085,
+              0.194375
             ],
-            "uncertainty": 0.230999,
-            "ridge_pred_21d": 0.029731,
-            "gbm_pred_21d": 0.065534,
-            "risk_contribution": 0.0583,
+            "uncertainty": 0.142613,
+            "ridge_pred_21d": 0.015039,
+            "gbm_pred_21d": -0.001622,
+            "nn_pred_21d": 0.06173,
+            "risk_contribution": 0.2255,
             "top_drivers": [
               {
-                "feature": "dist_sma200",
-                "contribution": -0.024907,
-                "value": -0.4981
+                "feature": "ret_21d",
+                "contribution": 0.04816,
+                "value": -0.4942
               },
               {
                 "feature": "ret_63d",
-                "contribution": 0.019098,
-                "value": -0.5088
+                "contribution": 0.046443,
+                "value": -0.5481
               },
               {
-                "feature": "vol_63d",
-                "contribution": 0.017554,
-                "value": 0.8966
+                "feature": "dist_sma50",
+                "contribution": -0.030233,
+                "value": -0.4717
               }
             ]
           },
           {
-            "ticker": "TEAM",
-            "name": "TEAM",
-            "weight": 0.015389,
-            "expected_excess_return_21d": 0.028783,
+            "ticker": "NVDA",
+            "name": "NVDA",
+            "weight": 0.15,
+            "expected_excess_return_21d": 0.021146,
             "confidence_interval_80pct": [
-              -0.139377,
-              0.202439
+              -0.085158,
+              0.138502
             ],
-            "uncertainty": 0.170908,
-            "ridge_pred_21d": 0.035977,
-            "gbm_pred_21d": 0.025699,
-            "risk_contribution": 0.0106,
+            "uncertainty": 0.11183,
+            "ridge_pred_21d": 0.014657,
+            "gbm_pred_21d": 0.021608,
+            "nn_pred_21d": 0.023928,
+            "risk_contribution": 0.1727,
             "top_drivers": [
               {
                 "feature": "ret_63d",
-                "contribution": 0.011553,
-                "value": -0.2849
+                "contribution": 0.03672,
+                "value": -0.4046
               },
               {
-                "feature": "dist_sma50",
-                "contribution": 0.008699,
-                "value": -0.2672
+                "feature": "ret_21d",
+                "contribution": 0.027931,
+                "value": -0.277
               },
               {
-                "feature": "vol_63d",
-                "contribution": 0.007922,
-                "value": 0.5849
+                "feature": "vol_ratio_21_63",
+                "contribution": -0.023893,
+                "value": 1.6092
+              }
+            ]
+          },
+          {
+            "ticker": "GLD",
+            "name": "SPDR Gold Shares",
+            "weight": 0.15,
+            "expected_excess_return_21d": 0.002152,
+            "confidence_interval_80pct": [
+              -0.044656,
+              0.049359
+            ],
+            "uncertainty": 0.047008,
+            "ridge_pred_21d": 0.001665,
+            "gbm_pred_21d": 0.00175,
+            "nn_pred_21d": 0.002797,
+            "risk_contribution": 0.0515,
+            "top_drivers": [
+              {
+                "feature": "vix_level",
+                "contribution": -0.007734,
+                "value": 25.61
+              },
+              {
+                "feature": "vix_z63",
+                "contribution": 0.003623,
+                "value": 1.3642
+              },
+              {
+                "feature": "vol_ratio_21_63",
+                "contribution": 0.003275,
+                "value": 1.2216
+              }
+            ]
+          },
+          {
+            "ticker": "CRWD",
+            "name": "CRWD",
+            "weight": 0.1,
+            "expected_excess_return_21d": 0.015629,
+            "confidence_interval_80pct": [
+              -0.090941,
+              0.123512
+            ],
+            "uncertainty": 0.107227,
+            "ridge_pred_21d": 0.020725,
+            "gbm_pred_21d": 0.010891,
+            "nn_pred_21d": 0.01782,
+            "risk_contribution": 0.0623,
+            "top_drivers": [
+              {
+                "feature": "vol_21d",
+                "contribution": 0.028489,
+                "value": 0.8678
+              },
+              {
+                "feature": "bench_vol_21d",
+                "contribution": 0.013806,
+                "value": 0.2715
+              },
+              {
+                "feature": "vix_level",
+                "contribution": 0.011901,
+                "value": 25.61
               }
             ]
           }
         ],
         "global_feature_importance": [],
         "invalidation_risks": [
-          "VIX spikes above 32.0 indicating tail-risk regime shift",
+          "VIX spikes above 31.6 indicating tail-risk regime shift",
           "21-day realized portfolio volatility exceeds 1.5x target ex-ante volatility",
           "S&P 500 breaks below 200-day moving average with widening HYG/LQD credit spreads"
         ]

@@ -65,18 +65,20 @@ class FundConfig:
         }
     )
 
-    # Modeling & Optimization parameters
-    forward_horizon_days: int = 21
+    # Modeling & Optimization parameters (hedged yet aggressive growth mandate)
+    forward_horizon_days: int = 10     # 2-week forward horizon for fresher NN training & faster adaptation
     rebalance_frequency_days: int = 5  # Weekly rebalance check
     transaction_cost_bps: float = 5.0  # 5 bps per dollar traded
-    max_stock_weight: float = 0.12     # Cap single-stock concentration at 12%
-    max_defensive_weight: float = 0.35 # Cap single defensive ETF at 35% (BIL cash up to 100%)
+    max_stock_weight: float = 0.15     # Allow up to 15% in top-conviction Nasdaq-100 stocks
+    max_defensive_weight: float = 0.25 # Cap single defensive ETF at 25%
+    max_cash_weight: float = 0.10      # Avoid sitting in idle cash; prefer productive hedges or equities
+    min_stock_weight: float = 0.65     # Maintain at least 65% in aggressive Nasdaq-100 equities
     min_weight_threshold: float = 0.01 # Prune tiny <1% positions
-    risk_aversion: float = 2.5
-    uncertainty_penalty: float = 0.75
-    turnover_penalty: float = 0.0025
-    min_train_rows: int = 252 * 3  # Minimum 3 years of daily history before first OOS trade
-    retrain_interval_days: int = 63  # Quarterly walk-forward retraining
+    risk_aversion: float = 1.15        # Aggressive risk-taking when expected alpha justifies it
+    uncertainty_penalty: float = 0.35  # Moderate uncertainty shrinkage
+    turnover_penalty: float = 0.0015
+    min_train_rows: int = 252 * 3      # Minimum 3 years of daily history before first OOS trade
+    retrain_interval_days: int = 42    # Retrain every ~2 months on walk-forward data
 
     @property
     def tradeable_tickers(self) -> List[str]:
