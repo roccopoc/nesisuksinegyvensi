@@ -108,13 +108,22 @@ def sync_portfolio_to_alpaca(
         return {"status": "skipped", "reason": "ALPACA_API_KEY / ALPACA_SECRET_KEY not set"}
 
     client = AlpacaPaperClient(creds)
-    clock = client.get_clock()
-    if not clock.get("is_open", False) and not dry_run:
-        return {"status": "skipped", "reason": "market_closed", "next_open": clock.get("next_open")}
+    try:
+        clock = client.get_clock()
+        if not clock.get("is_open", False) and not dry_run:
+            return {"status": "skipped", "reason": "market_closed", "next_open": clock.get("next_open")}
 
-    account = client.get_account()
-    equity = float(account["equity"])
-    positions = {p["symbol"]: float(p["market_value"]) for p in client.get_positions()}
+        account = client.get_account()
+        equity = float(account["equity"])
+        positions = {p["symbol"]: float(p["market_value"]) for p in client.get_positions()}
+    except urllib.error.HTTPError as e:
+        return {
+            "status": "error",
+            "http_status": e.code,
+            "reason": e.read().decode("utf-8", errors="ignore"),
+        }
+    except Exception as e:
+        return {"status": "error", "reason": str(e)}
 
     plan = compute_rebalance_orders(
         target_weights=target_weights,

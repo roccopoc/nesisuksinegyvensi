@@ -127,8 +127,8 @@ class NNCAlphaModel:
         q10_preds = 0.50 * nn_q10 + 0.50 * gbm_q10
         q90_preds = 0.50 * nn_q90 + 0.50 * gbm_q90
 
-        # Compute per-asset feature contributions
-        if HAS_LIGHTGBM:
+        # Compute per-asset feature contributions (check actual fitted estimator type)
+        if HAS_LIGHTGBM and isinstance(self.gbm_mean, lgb.LGBMRegressor):
             gbm_contribs = self.gbm_mean.predict(X_imp, pred_contrib=True)[:, :-1]
             contribs = 0.5 * nn_contribs + 0.5 * gbm_contribs
         else:
