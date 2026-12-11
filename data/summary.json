@@ -1,6 +1,6 @@
 {
   "fund_name": "Nesisuksi Negyvensi Capital (NNC)",
-  "last_updated_utc": "2026-12-11T17:20:54Z",
+  "last_updated_utc": "2026-12-11T19:09:46Z",
   "latest_market_date": "2026-12-11",
   "inception_date": "2026-12-11",
   "initial_capital": 100000.0,
@@ -8,11 +8,11 @@
   "sp500_nav": 100000.0,
   "regime": {
     "regime": "neutral_transitional",
-    "vix_level": 23.6,
-    "bench_vol_21d": 0.2736,
-    "bench_dist_sma200": -0.0326,
-    "credit_spread_21d": -0.0149,
-    "yield_curve_10y_3m": 0.634
+    "vix_level": 22.75,
+    "bench_vol_21d": 0.2731,
+    "bench_dist_sma200": -0.0335,
+    "credit_spread_21d": -0.014,
+    "yield_curve_10y_3m": 0.652
   },
   "model": {
     "name": "PyTorchResNet_LGBM_Ridge_Ensemble",
