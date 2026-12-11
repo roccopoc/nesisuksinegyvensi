@@ -119,7 +119,7 @@ def sync_portfolio_to_alpaca(
     plan = compute_rebalance_orders(
         target_weights=target_weights,
         current_positions=positions,
-        account_equity=equity,
+        account_equity=equity * 0.99,  # 1% buffer for market-order slippage
         min_order_usd=min_order_usd,
     )
 

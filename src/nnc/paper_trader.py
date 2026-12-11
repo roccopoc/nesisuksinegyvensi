@@ -98,11 +98,14 @@ def run_paper_update(
     latest_date = prices.index[-1]
     latest_date_str = latest_date.strftime("%Y-%m-%d")
 
-    # Load or train model
+    # Load or train model (retrain automatically if cross-OS pickle load fails)
     model: Optional[NNCAlphaModel] = None
     if model_path is not None and model_path.exists() and not retrain:
-        with open(model_path, "rb") as f:
-            model = pickle.load(f)
+        try:
+            with open(model_path, "rb") as f:
+                model = pickle.load(f)
+        except Exception:
+            model = None
 
     if model is None or retrain:
         embargo_idx = max(0, len(prices.index) - 1 - config.forward_horizon_days)
